@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Kece Amelia ✨</title>
+    
+    <!-- Google Fonts: Quicksand for a cute and readable look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Canvas Confetti for Interactive Animation -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Tailwind Config for Custom Soft Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FFE5EC',
+                            lilac: '#E8DFF5',
+                            mint: '#D4F0F0',
+                            blue: '#D6E4F0',
+                            peach: '#FFDFD3'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Checkbox Styling */
+        .checkbox-cute {
+            appearance: none;
+            width: 1.5rem;
+            height: 1.5rem;
+            border: 2px solid #FFB7B2;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .checkbox-cute:checked {
+            background-color: #FFB7B2;
+            border-color: #FFB7B2;
+        }
+        .checkbox-cute:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* Smooth Item Animation */
+        .task-enter {
+            animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .task-exit {
+            animation: slideOut 0.3s ease-in forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(-50px); }
+        }
+
+        /* Glassmorphism background */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pastel-pink via-pastel-lilac to-pastel-mint min-h-screen p-4 md:p-8 flex justify-center items-start selection:bg-pink-200">
+
+    <div class="glass w-full max-w-lg rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.05)] p-6 md:p-8 mt-4">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">✨ Halo, Amelia! ✨</h1>
+            <p class="text-gray-500 font-medium">Yuk, atur hari kamu biar makin produktif dan kece! 💖</p>
+        </div>
+
+        <!-- Form Section -->
+        <form id="taskForm" class="space-y-4 mb-8 bg-white/50 p-4 rounded-2xl border border-white/60">
+            <div>
+                <input type="text" id="taskInput" placeholder="Mau ngapain hari ini, Amel? 🌸" required
+                    class="w-full px-4 py-3 rounded-xl border-none bg-white shadow-sm focus:ring-4 focus:ring-pastel-pink outline-none transition-all placeholder-gray-400 font-medium">
+            </div>
+            
+            <div class="flex gap-3">
